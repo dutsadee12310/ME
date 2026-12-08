@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume - Personal Portfolio</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #0a0a0a;
+    --muted: #6b6b6b;
+    --line: #e5e5e5;
+    --sidebar-bg: #0a0a0a;
+    --sidebar-fg: #ffffff;
+    --sidebar-muted: #a1a1a1;
+    --accent: #0a0a0a;
+  }
+
+  * {
+    font-family: 'Prompt', sans-serif;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--fg);
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-weight: 300;
+    letter-spacing: 0.2px;
+  }
+
+  /* ===== SIDEBAR (NAVBAR LEFT) ===== */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-fg);
+    padding: 40px 32px;
+    overflow-y: auto;
+    z-index: 1030;
+    border-right: 1px solid #000;
+  }
+
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: #0a0a0a; }
+  .sidebar::-webkit-scrollbar-thumb { background: #333; }
+
+  .profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    display: block;
+    margin: 0 auto 20px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    font-weight: 600;
+    color: #0a0a0a;
+  }
+
+  .profile-name {
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+
+  .profile-title {
+    font-size: 13px;
+    font-weight: 300;
+    text-align: center;
+    color: var(--sidebar-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #222;
+  }
+
+  .sidebar-section {
+    margin-bottom: 30px;
+  }
+
+  .sidebar-heading {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #fff;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #222;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    color: var(--sidebar-muted);
+    margin-bottom: 12px;
+    font-weight: 300;
+  }
+
+  .contact-item i {
+    width: 24px;
+    font-size: 14px;
+    color: #fff;
+  }
+
+  .contact-item a {
+    color: var(--sidebar-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    word-break: break-all;
+  }
+
+  .contact-item a:hover {
+    color: #fff;
+  }
+
+  /* Skills in sidebar */
+  .skill-item {
+    margin-bottom: 14px;
+  }
+
+  .skill-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--sidebar-muted);
+    margin-bottom: 5px;
+    font-weight: 400;
+  }
+
+  .skill-bar {
+    height: 3px;
+    background: #222;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-progress {
+    height: 100%;
+    background: #fff;
+    transition: width 1s ease;
+  }
+
+  .language-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--sidebar-muted);
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #222;
+  }
+
+  .language-item:last-child {
+    border-bottom: none;
+  }
+
+  .language-level {
+    color: #fff;
+    font-weight: 400;
+  }
+
+  /* ===== NAV LINKS INSIDE SIDEBAR ===== */
+  .nav-section {
+    margin-top: 30px;
+  }
+
+  .nav-link-custom {
+    display: flex;
+    align-items: center;
+    color: var(--sidebar-muted);
+    text-decoration: none;
+    padding: 10px 0;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.2s;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .nav-link-custom:hover,
+  .nav-link-custom.active {
+    color: #fff;
+    padding-left: 10px;
+  }
+
+  .nav-link-custom i {
+    margin-right: 12px;
+    font-size: 14px;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .main-content {
+    margin-left: 320px;
+    padding: 60px 70px;
+    min-height: 100vh;
+  }
+
+  .hero-section {
+    padding-bottom: 50px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 50px;
+  }
+
+  .hero-greeting {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--muted);
+    margin-bottom: 15px;
+    font-weight: 400;
+  }
+
+  .hero-name {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--fg);
+    letter-spacing: -1px;
+  }
+
+  .hero-title {
+    font-size: 20px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 30px;
+    max-width: 600px;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: #0a0a0a;
+    color: #fff;
+    padding: 14px 36px;
+    text-decoration: none;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 400;
+    border: 2px solid #0a0a0a;
+    transition: all 0.3s;
+    margin-right: 15px;
+  }
+
+  .hero-cta:hover {
+    background: #fff;
+    color: #0a0a0a;
+  }
+
+  .hero-cta.outline {
+    background: #fff;
+    color: #0a0a0a;
+  }
+
+  .hero-cta.outline:hover {
+    background: #0a0a0a;
+    color: #fff;
+  }
+
+  /* ===== SECTION ===== */
+  .section {
+    padding: 50px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section:last-child {
+    border-bottom: none;
+  }
+
+  .section-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .section-heading {
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 40px;
+    color: var(--fg);
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+  }
+
+  .section-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    margin-left: 25px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about-text {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #333;
+    font-weight: 300;
+    max-width: 780px;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 30px 20px;
+    border: 1px solid var(--line);
+    transition: all 0.3s;
+  }
+
+  .stat-item:hover {
+    background: #0a0a0a;
+    color: #fff;
+    border-color: #0a0a0a;
+  }
+
+  .stat-item:hover .stat-label {
+    color: #a1a1a1;
+  }
+
+  .stat-number {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -35px;
+    top: 8px;
+    width: 11px;
+    height: 11px;
+    background: #fff;
+    border: 2px solid #0a0a0a;
+    border-radius: 50%;
+  }
+
+  .timeline-date {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .timeline-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--fg);
+  }
+
+  .timeline-subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .timeline-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #444;
+    font-weight: 300;
+    max-width: 700px;
+  }
+
+  /* ===== PROJECTS ===== */
+  .project-card {
+    border: 1px solid var(--line);
+    padding: 30px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card:hover {
+    background: #0a0a0a;
+    color: #fff;
+    border-color: #0a0a0a;
+  }
+
+  .project-card:hover .project-desc,
+  .project-card:hover .project-tag {
+    color: #a1a1a1;
+  }
+
+  .project-card:hover .project-tag {
+    border-color: #333;
+  }
+
+  .project-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .project-title i {
+    font-size: 18px;
+    transition: transform 0.3s;
+  }
+
+  .project-card:hover .project-title i {
+    transform: rotate(-45deg);
+  }
+
+  .project-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555;
+    font-weight: 300;
+    margin-bottom: 15px;
+    transition: color 0.3s;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .project-tag {
+    font-size: 11px;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 400;
+    transition: all 0.3s;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    padding: 40px 0 20px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-top: 1px solid var(--line);
+    margin-top: 40px;
+  }
+
+  /* ===== MOBILE TOGGLE ===== */
+  .mobile-toggle {
+    display: none;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1040;
+    background: #0a0a0a;
+    color: #fff;
+    border: none;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 991px) {
+    .mobile-toggle {
+      display: block;
+    }
+
+    .sidebar {
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar.show {
+      transform: translateX(0);
+    }
+
+    .main-content {
+      margin-left: 0;
+      padding: 80px 30px 40px;
+    }
+
+    .hero-name {
+      font-size: 42px;
+    }
+
+    .hero-title {
+      font-size: 17px;
+    }
+
+    .section-heading {
+      font-size: 28px;
+    }
+
+    .about-stats {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .main-content {
+      padding: 80px 20px 30px;
+    }
+    .hero-name {
+      font-size: 34px;
+    }
+    .hero-cta {
+      display: block;
+      margin-bottom: 10px;
+      margin-right: 0;
+      text-align: center;
+    }
+  }
+
+  /* Overlay */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1020;
+  }
+
+  .sidebar-overlay.show {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<!-- Mobile Toggle -->
+<button class="mobile-toggle" onclick="toggleSidebar()">
+  <i class="bi bi-list"></i>
+</button>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- ===== SIDEBAR / LEFT NAVBAR ===== -->
+<aside class="sidebar" id="sidebar">
+
+  <div class="profile-img">SK</div>
+  <h2 class="profile-name">Dutsadee Jansamrong</h2>
+  <p class="profile-title">Full Stack Developer</p>
+
+  <!-- Contact -->
+  <div class="sidebar-section">
+    <h5 class="sidebar-heading">ติดต่อ</h5>
+    <div class="contact-item">
+      <i class="bi bi-geo-alt-fill"></i>
+      <span>นครราชสีมา, ไทย</span>
+    </div>
+    <div class="contact-item">
+      <i class="bi bi-telephone-fill"></i>
+      <a href="tel:+66812345678">+66 99 298 5980</a>
+    </div>
+    <div class="contact-item">
+      <i class="bi bi-envelope-fill"></i>
+      <a href="mailto:dutsadee.ja@rmuti.ac.th">dutsadee.ja@rmuti.ac.th</a>
+    </div>
+    <div class="contact-item">
+      <i class="bi bi-globe"></i>
+      <a href="#">dutsadee.dev</a>
+    </div>
+    <div class="contact-item">
+      <i class="bi bi-linkedin"></i>
+      <a href="#">linkedin.com/in/dutsadee</a>
+    </div>
+    <div class="contact-item">
+      <i class="bi bi-github"></i>
+      <a href="#">github.com/dutsadee</a>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="sidebar-section">
+    <h5 class="sidebar-heading">ทักษะ</h5>
+    <div class="skill-item">
+      <div class="skill-label"><span>HTML / CSS</span><span>95%</span></div>
+      <div class="skill-bar"><div class="skill-progress" style="width:95%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-label"><span>JavaScript</span><span>90%</span></div>
+      <div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-label"><span>React / Vue</span><span>85%</span></div>
+      <div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-label"><span>Node.js</span><span>80%</span></div>
+      <div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-label"><span>Python</span><span>75%</span></div>
+      <div class="skill-bar"><div class="skill-progress" style="width:75%"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-label"><span>UI/UX Design</span><span>70%</span></div>
+      <div class="skill-bar"><div class="skill-progress" style="width:70%"></div></div>
+    </div>
+  </div>
+
+  <!-- Languages -->
+  <div class="sidebar-section">
+    <h5 class="sidebar-heading">ภาษา</h5>
+    <div class="language-item">
+      <span>ไทย</span>
+      <span class="language-level">Native</span>
+    </div>
+    <div class="language-item">
+      <span>English</span>
+      <span class="language-level">Advanced</span>
+    </div>
+    <div class="language-item">
+      <span>日本語</span>
+      <span class="language-level">Basic</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-section">
+    <h5 class="sidebar-heading">เมนู</h5>
+    <a href="#about" class="nav-link-custom active"><i class="bi bi-person"></i>About</a>
+    <a href="#experience" class="nav-link-custom"><i class="bi bi-briefcase"></i>Experience</a>
+    <a href="#education" class="nav-link-custom"><i class="bi bi-mortarboard"></i>Education</a>
+    <a href="#projects" class="nav-link-custom"><i class="bi bi-code-slash"></i>Projects</a>
+  </div>
+
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main-content">
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <p class="hero-greeting">สวัสดีครับ / Hello</p>
+    <h1 class="hero-name">I'm Dutsadee Jansamrong.</h1>
+    <p class="hero-title">
+      Full Stack Developer ผู้หลงใหลในการสร้างสรรค์ Web Application
+      ที่สวยงาม ใช้งานง่าย และมีประสิทธิภาพสูง ด้วยประสบการณ์กว่า 5 ปี
+      ในวงการพัฒนาซอฟต์แวร์
+    </p>
+    <a href="#projects" class="hero-cta">ผลงานของผม</a>
+    <a href="#" class="hero-cta outline"><i class="bi bi-download"></i> ดาวน์โหลด CV</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <p class="section-title">01 / Introduction</p>
+    <h2 class="section-heading">เกี่ยวกับฉัน</h2>
+    <p class="about-text">
+      ผมเป็น Full Stack Developer ที่มีประสบการณ์มากกว่า 5 ปี
+      ในการพัฒนาเว็บไซต์และแอปพลิเคชันหลากหลายประเภท ตั้งแต่ Startup
+      ขนาดเล็กไปจนถึงองค์กรใหญ่ มีความเชี่ยวชาญทั้งด้าน Frontend
+      และ Backend พร้อมใส่ใจในรายละเอียดของ UX/UI เพื่อมอบประสบการณ์
+      ที่ดีที่สุดให้กับผู้ใช้งาน รักการเรียนรู้เทคโนโลยีใหม่ๆ
+      และการแก้ปัญหาที่ท้าทาย
+    </p>
+
+    <div class="about-stats">
+      <div class="stat-item">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">ปีประสบการณ์</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">โปรเจกต์สำเร็จ</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">30+</div>
+        <div class="stat-label">ลูกค้าที่พอใจ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <p class="section-title">02 / Career</p>
+    <h2 class="section-heading">ประสบการณ์ทำงาน</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2023 — ปัจจุบัน</div>
+        <h3 class="timeline-title">Senior Full Stack Developer</h3>
+        <p class="timeline-subtitle">Tech Innovation Co., Ltd.</p>
+        <p class="timeline-desc">
+          นำทีมพัฒนา Web Application ขนาดใหญ่ด้วย React และ Node.js
+          ดูแลระบบ CI/CD และ Cloud Infrastructure บน AWS
+          พร้อมเป็น Mentor ให้กับ Developer รุ่นน้องในทีม
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2021 — 2023</div>
+        <h3 class="timeline-title">Full Stack Developer</h3>
+        <p class="timeline-subtitle">Digital Agency Thailand</p>
+        <p class="timeline-desc">
+          พัฒนาเว็บไซต์ให้กับลูกค้าหลากหลายอุตสาหกรรม
+          ตั้งแต่ e-commerce, corporate website ไปจนถึง SaaS platform
+          โดยใช้ Vue.js, Laravel และ PostgreSQL
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2019 — 2021</div>
+        <h3 class="timeline-title">Frontend Developer</h3>
+        <p class="timeline-subtitle">Startup XYZ</p>
+        <p class="timeline-desc">
+          พัฒนา Frontend ของแอปพลิเคชันหลักด้วย React
+          ปรับปรุง Performance และ Accessibility
+          ร่วมทำงานกับทีม Designer ในการพัฒนา Design System
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <p class="section-title">03 / Learning</p>
+    <h2 class="section-heading">การศึกษา</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2015 — 2019</div>
+        <h3 class="timeline-title">ปริญญาตรี วิศวกรรมคอมพิวเตอร์</h3>
+        <p class="timeline-subtitle">มหาวิทยาลัยเทคโนโลยีพระจอมเกล้า</p>
+        <p class="timeline-desc">
+          GPA 3.75 — เกียรตินิยมอันดับ 2 ศึกษาเกี่ยวกับ Algorithm,
+          Data Structure, Software Engineering และ Web Development
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2022</div>
+        <h3 class="timeline-title">AWS Certified Solutions Architect</h3>
+        <p class="timeline-subtitle">Amazon Web Services</p>
+        <p class="timeline-desc">
+          Certification ด้าน Cloud Architecture ครอบคลุม EC2, S3,
+          Lambda, RDS และ Security Best Practices
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <p class="section-title">04 / Portfolio</p>
+    <h2 class="section-heading">ผลงานล่าสุด</h2>
+
+    <div class="project-card">
+      <div class="project-title">
+        E-Commerce Platform
+        <i class="bi bi-arrow-up-right"></i>
+      </div>
+      <p class="project-desc">
+        ระบบขายสินค้าออนไลน์เต็มรูปแบบ รองรับผู้ใช้งานพร้อมกันมากกว่า
+        10,000 คน พร้อมระบบ Payment Gateway, Inventory Management
+        และ Analytics Dashboard
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">React</span>
+        <span class="project-tag">Node.js</span>
+        <span class="project-tag">MongoDB</span>
+        <span class="project-tag">Stripe</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-title">
+        Task Management SaaS
+        <i class="bi bi-arrow-up-right"></i>
+      </div>
+      <p class="project-desc">
+        แพลตฟอร์มบริหารจัดการโปรเจกต์สำหรับทีม มีฟีเจอร์ Real-time
+        Collaboration, Kanban Board, Gantt Chart และ Time Tracking
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">Vue.js</span>
+        <span class="project-tag">Laravel</span>
+        <span class="project-tag">WebSocket</span>
+        <span class="project-tag">Redis</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-title">
+        AI Chatbot Service
+        <i class="bi bi-arrow-up-right"></i>
+      </div>
+      <p class="project-desc">
+        บริการ Chatbot ที่ขับเคลื่อนด้วย AI สำหรับธุรกิจ E-commerce
+        ช่วยตอบคำถามลูกค้าอัตโนมัติ 24/7 ลดภาระของทีม Customer Support
+        ได้มากกว่า 70%
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">OpenAI</span>
+        <span class="project-tag">Docker</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    © 2026 Somchai Jaidee — Designed & Built with ♥
+  </footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('show');
+    document.querySelector('.sidebar-overlay').classList.toggle('show');
+  }
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('.section, .hero-section');
+  const navLinks = document.querySelectorAll('.nav-link-custom');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  });
+
+  // Close sidebar on mobile when clicking nav link
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth < 992) {
+        toggleSidebar();
+      }
+    });
+  });
+</script>
+</body>
+</html>

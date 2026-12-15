@@ -157,7 +157,7 @@
   .skill-progress {
     height: 100%;
     background: #fff;
-    transition: width 1s ease;
+    width: 0;
   }
 
   .language-item {
@@ -592,9 +592,82 @@
   .sidebar-overlay.show {
     display: block;
   }
+
+  /* ===== PRELOADER ===== */
+  body.loading { overflow: hidden; }
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: #0a0a0a;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.7s cubic-bezier(.77,0,.18,1), visibility 0.7s;
+  }
+  .preloader.done { transform: translateY(-100%); visibility: hidden; }
+  .preloader-name {
+    font-size: clamp(22px, 5vw, 40px);
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .preloader-name span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: letterIn 0.5s forwards;
+  }
+  @keyframes letterIn { to { opacity: 1; transform: none; } }
+  .preloader-line {
+    width: min(260px, 70vw);
+    height: 2px;
+    background: #222;
+    margin: 25px 0 12px;
+    overflow: hidden;
+  }
+  .preloader-line div {
+    height: 100%;
+    background: #fff;
+    transform-origin: left;
+    animation: loadLine 1.8s ease-in-out forwards;
+  }
+  @keyframes loadLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .preloader-percent { font-size: 12px; letter-spacing: 3px; color: #a1a1a1; }
+
+  /* ===== TYPING ===== */
+  .hero-typing {
+    font-size: 30px;
+    font-weight: 500;
+    min-height: 1.5em;
+    margin-bottom: 15px;
+  }
+  .typing-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    margin-left: 4px;
+    vertical-align: -0.12em;
+    background: currentColor;
+    animation: blink 0.8s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (max-width: 575px) { .hero-typing { font-size: 22px; } }
 </style>
+<noscript><style>.preloader { display: none; }</style></noscript>
 </head>
-<body>
+<body class="loading">
+
+<!-- ===== PRELOADER ===== -->
+<div class="preloader" id="preloader">
+  <div class="preloader-name" id="preloaderName" aria-label="Dutsadee Jansamrong">Dutsadee Jansamrong</div>
+  <div class="preloader-line"><div></div></div>
+  <div class="preloader-percent" id="preloaderPercent">0%</div>
+</div>
 
 <!-- Mobile Toggle -->
 <button class="mobile-toggle" onclick="toggleSidebar()">
@@ -622,7 +695,7 @@
     </div>
     <div class="contact-item">
       <i class="bi bi-telephone-fill"></i>
-      <a href="tel:+66812345678">+66 99 298 5980</a>
+      <a href="tel:+66992985980">+66 99 298 5980</a>
     </div>
     <div class="contact-item">
       <i class="bi bi-envelope-fill"></i>
@@ -646,28 +719,28 @@
   <div class="sidebar-section">
     <h5 class="sidebar-heading">ทักษะ</h5>
     <div class="skill-item">
-      <div class="skill-label"><span>HTML / CSS</span><span>95%</span></div>
-      <div class="skill-bar"><div class="skill-progress" style="width:95%"></div></div>
+      <div class="skill-label"><span>HTML / CSS</span><span class="skill-percent">0%</span></div>
+      <div class="skill-bar"><div class="skill-progress" data-value="95"></div></div>
     </div>
     <div class="skill-item">
-      <div class="skill-label"><span>JavaScript</span><span>90%</span></div>
-      <div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div>
+      <div class="skill-label"><span>JavaScript</span><span class="skill-percent">0%</span></div>
+      <div class="skill-bar"><div class="skill-progress" data-value="90"></div></div>
     </div>
     <div class="skill-item">
-      <div class="skill-label"><span>React / Vue</span><span>85%</span></div>
-      <div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
+      <div class="skill-label"><span>React / Vue</span><span class="skill-percent">0%</span></div>
+      <div class="skill-bar"><div class="skill-progress" data-value="85"></div></div>
     </div>
     <div class="skill-item">
-      <div class="skill-label"><span>Node.js</span><span>80%</span></div>
-      <div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div>
+      <div class="skill-label"><span>Node.js</span><span class="skill-percent">0%</span></div>
+      <div class="skill-bar"><div class="skill-progress" data-value="80"></div></div>
     </div>
     <div class="skill-item">
-      <div class="skill-label"><span>Python</span><span>75%</span></div>
-      <div class="skill-bar"><div class="skill-progress" style="width:75%"></div></div>
+      <div class="skill-label"><span>Python</span><span class="skill-percent">0%</span></div>
+      <div class="skill-bar"><div class="skill-progress" data-value="75"></div></div>
     </div>
     <div class="skill-item">
-      <div class="skill-label"><span>UI/UX Design</span><span>70%</span></div>
-      <div class="skill-bar"><div class="skill-progress" style="width:70%"></div></div>
+      <div class="skill-label"><span>UI/UX Design</span><span class="skill-percent">0%</span></div>
+      <div class="skill-bar"><div class="skill-progress" data-value="70"></div></div>
     </div>
   </div>
 
@@ -706,6 +779,9 @@
   <section class="hero-section">
     <p class="hero-greeting">สวัสดีครับ / Hello</p>
     <h1 class="hero-name">I'm Dutsadee Jansamrong.</h1>
+    <div class="hero-typing" aria-label="Developer, Programmer, UI Designer">
+      <span aria-hidden="true">I'm a <span id="typedText">Developer</span><span class="typing-cursor"></span></span>
+    </div>
     <p class="hero-title">
       Full Stack Developer ผู้หลงใหลในการสร้างสรรค์ Web Application
       ที่สวยงาม ใช้งานง่าย และมีประสิทธิภาพสูง ด้วยประสบการณ์กว่า 5 ปี
@@ -874,7 +950,7 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    © 2026 Somchai Jaidee — Designed & Built with ♥
+    © 2026 Dutsadee Jansamrong — Designed & Built with ♥
   </footer>
 
 </main>
@@ -915,6 +991,88 @@
       }
     });
   });
+
+  // ===== Typing Animation =====
+  function startTyping() {
+    const words = ['Developer', 'Programmer', 'UI Designer'];  // แก้ข้อความได้ที่นี่
+    const el = document.getElementById('typedText');
+    let word = 0, length = 0, deleting = false;
+    el.textContent = '';
+
+    (function tick() {
+      length += deleting ? -1 : 1;
+      el.textContent = words[word].slice(0, length);
+      let delay = deleting ? 50 : 110;
+
+      if (!deleting && length === words[word].length) {
+        deleting = true;
+        delay = 1500;           // ค้างข้อความไว้ก่อนลบ
+      } else if (deleting && length === 0) {
+        deleting = false;
+        word = (word + 1) % words.length;
+        delay = 350;
+      }
+      setTimeout(tick, delay);
+    })();
+  }
+
+  // ===== Animated Skill Bars =====
+  function animateSkill(item) {
+    const bar = item.querySelector('.skill-progress');
+    const label = item.querySelector('.skill-percent');
+    const target = Number(bar.dataset.value);
+    const duration = 1400;
+    let start = null;
+
+    requestAnimationFrame(function step(time) {
+      if (start === null) start = time;
+      const t = Math.min((time - start) / duration, 1);
+      const value = target * (1 - Math.pow(1 - t, 3));
+      bar.style.width = value + '%';
+      label.textContent = Math.round(value) + '%';
+      if (t < 1) requestAnimationFrame(step);
+    });
+  }
+
+  function watchSkills() {
+    const items = document.querySelectorAll('.skill-item');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(animateSkill);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateSkill(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    items.forEach(item => observer.observe(item));
+  }
+
+  // ===== Preloader =====
+  (function () {
+    const nameEl = document.getElementById('preloaderName');
+    nameEl.innerHTML = [...nameEl.textContent].map((ch, i) =>
+      `<span aria-hidden="true" style="animation-delay:${i * 0.05}s">${ch === ' ' ? '&nbsp;' : ch}</span>`
+    ).join('');
+
+    const percent = document.getElementById('preloaderPercent');
+    const duration = 1800;       // ระยะเวลาหน้า Loading (มิลลิวินาที)
+    const begin = Date.now();
+    const timer = setInterval(() => {
+      const p = Math.min(Math.round((Date.now() - begin) / duration * 100), 100);
+      percent.textContent = p + '%';
+      if (p === 100) {
+        clearInterval(timer);
+        document.getElementById('preloader').classList.add('done');
+        document.body.classList.remove('loading');
+        startTyping();
+        watchSkills();
+      }
+    }, 30);
+  })();
 </script>
 </body>
 </html>

@@ -9,14 +9,14 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet">
 <style>
   :root {
-    --bg: #ffffff;
-    --fg: #0a0a0a;
-    --muted: #6b6b6b;
-    --line: #e5e5e5;
-    --sidebar-bg: #0a0a0a;
+    --bg: #050505;
+    --fg: #ffffff;
+    --muted: #a1a1a1;
+    --line: #252525;
+    --sidebar-bg: #000000;
     --sidebar-fg: #ffffff;
-    --sidebar-muted: #a1a1a1;
-    --accent: #0a0a0a;
+    --sidebar-muted: #999999;
+    --accent: #ffffff;
   }
 
   * {
@@ -24,7 +24,7 @@
   }
 
   html, body {
-    background: var(--bg);
+    background: #050505;
     color: var(--fg);
     margin: 0;
     padding: 0;
@@ -157,7 +157,7 @@
   .skill-progress {
     height: 100%;
     background: #fff;
-    width: 0;
+    transition: width 1s ease;
   }
 
   .language-item {
@@ -250,15 +250,15 @@
 
   .hero-cta {
     display: inline-block;
-    background: #0a0a0a;
-    color: #fff;
+    background: #fff;
+    color: #000;
     padding: 14px 36px;
     text-decoration: none;
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 3px;
     font-weight: 400;
-    border: 2px solid #0a0a0a;
+    border: 2px solid #fff;
     transition: all 0.3s;
     margin-right: 15px;
   }
@@ -269,13 +269,14 @@
   }
 
   .hero-cta.outline {
-    background: #fff;
-    color: #0a0a0a;
+    background: transparent;
+    color: #fff;
+    border-color: #555;
   }
 
   .hero-cta.outline:hover {
-    background: #0a0a0a;
-    color: #fff;
+    background: #fff;
+    color: #000;
   }
 
   /* ===== SECTION ===== */
@@ -319,7 +320,7 @@
   .about-text {
     font-size: 16px;
     line-height: 1.9;
-    color: #333;
+    color: #b5b5b5;
     font-weight: 300;
     max-width: 780px;
   }
@@ -339,14 +340,16 @@
   }
 
   .stat-item:hover {
-    background: #0a0a0a;
-    color: #fff;
-    border-color: #0a0a0a;
+    background: #fff;
+    color: #000;
+    border-color: #fff;
   }
 
   .stat-item:hover .stat-label {
-    color: #a1a1a1;
+    color: #555;
   }
+
+  .stat-item:hover .stat-number { color: #000; }
 
   .stat-number {
     font-size: 42px;
@@ -392,8 +395,8 @@
     top: 8px;
     width: 11px;
     height: 11px;
-    background: #fff;
-    border: 2px solid #0a0a0a;
+    background: #050505;
+    border: 2px solid #fff;
     border-radius: 50%;
   }
 
@@ -424,7 +427,7 @@
   .timeline-desc {
     font-size: 14px;
     line-height: 1.8;
-    color: #444;
+    color: #b5b5b5;
     font-weight: 300;
     max-width: 700px;
   }
@@ -440,9 +443,9 @@
   }
 
   .project-card:hover {
-    background: #0a0a0a;
-    color: #fff;
-    border-color: #0a0a0a;
+    background: #fff;
+    color: #000;
+    border-color: #fff;
   }
 
   .project-card:hover .project-desc,
@@ -593,74 +596,90 @@
     display: block;
   }
 
+
+  /* ===== MIDNIGHT SNOWFALL THEME ===== */
+  #snowCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .main-content { z-index: 1; }
+  .sidebar { z-index: 1030; }
+  .mobile-toggle { z-index: 1040; }
+  .sidebar-overlay { z-index: 1020; }
+  .sidebar {
+    background: rgba(0, 0, 0, 0.94);
+    backdrop-filter: blur(10px);
+  }
+  .main-content { position: relative; background: transparent; }
+  .hero-name, .section-heading, .timeline-title, .project-title,
+  .stat-number { color: #fff; }
+  .hero-title, .about-text, .timeline-desc, .project-desc { color: #b5b5b5; }
+  .section, .hero-section { border-color: #252525; }
+  .stat-item, .project-card { background: rgba(255,255,255,0.025); border-color: #333; }
+  .stat-item:hover { background: #fff; color: #000; border-color: #fff; }
+  .stat-item:hover .stat-number { color: #000; }
+  .stat-item:hover .stat-label { color: #555; }
+  .project-card:hover { background: #171717; border-color: #777; }
+  .project-card:hover .project-title { color: #fff; }
+  .timeline-item::before { background: #050505; border-color: #fff; }
+  .footer { border-color: #252525; }
+
   /* ===== PRELOADER ===== */
   body.loading { overflow: hidden; }
   .preloader {
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    background: #0a0a0a;
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 20px;
-    transition: transform 0.7s cubic-bezier(.77,0,.18,1), visibility 0.7s;
+    position: fixed; inset: 0; z-index: 2000; background: #050505; color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 20px;
+    transition: transform .7s cubic-bezier(.77,0,.18,1), visibility .7s;
   }
   .preloader.done { transform: translateY(-100%); visibility: hidden; }
   .preloader-name {
-    font-size: clamp(22px, 5vw, 40px);
-    font-weight: 600;
-    letter-spacing: 3px;
-    text-transform: uppercase;
+    font-size: clamp(22px, 5vw, 40px); font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
   }
   .preloader-name span {
-    display: inline-block;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: letterIn 0.5s forwards;
+    display: inline-block; opacity: 0; transform: translateY(20px);
+    animation: letterIn .5s forwards;
   }
   @keyframes letterIn { to { opacity: 1; transform: none; } }
   .preloader-line {
-    width: min(260px, 70vw);
-    height: 2px;
-    background: #222;
-    margin: 25px 0 12px;
-    overflow: hidden;
+    width: min(260px, 70vw); height: 2px; background: #222;
+    margin: 25px 0 12px; overflow: hidden;
   }
   .preloader-line div {
-    height: 100%;
-    background: #fff;
-    transform-origin: left;
+    height: 100%; background: #fff; transform-origin: left;
     animation: loadLine 1.8s ease-in-out forwards;
   }
   @keyframes loadLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   .preloader-percent { font-size: 12px; letter-spacing: 3px; color: #a1a1a1; }
 
-  /* ===== TYPING ===== */
-  .hero-typing {
-    font-size: 30px;
-    font-weight: 500;
-    min-height: 1.5em;
-    margin-bottom: 15px;
-  }
+  /* ===== TYPING ANIMATION ===== */
+  .hero-typing { font-size: 30px; font-weight: 500; min-height: 1.5em; margin-bottom: 15px; color: #fff; }
   .typing-cursor {
-    display: inline-block;
-    width: 3px;
-    height: 1em;
-    margin-left: 4px;
-    vertical-align: -0.12em;
-    background: currentColor;
-    animation: blink 0.8s step-end infinite;
+    display: inline-block; width: 3px; height: 1em; margin-left: 4px;
+    vertical-align: -.12em; background: currentColor; animation: blink .8s step-end infinite;
   }
   @keyframes blink { 50% { opacity: 0; } }
+  .skill-progress { width: 0; transition: none; }
   @media (max-width: 575px) { .hero-typing { font-size: 22px; } }
+  @media (prefers-reduced-motion: reduce) {
+    #snowCanvas { display: none; }
+    html, body { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+
 </style>
-<noscript><style>.preloader { display: none; }</style></noscript>
+<noscript><style>.preloader { display: none !important; } body.loading { overflow: auto; }</style></noscript>
 </head>
 <body class="loading">
+
+<!-- ===== MIDNIGHT SNOWFALL BACKGROUND ===== -->
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
 
 <!-- ===== PRELOADER ===== -->
 <div class="preloader" id="preloader">
@@ -695,7 +714,7 @@
     </div>
     <div class="contact-item">
       <i class="bi bi-telephone-fill"></i>
-      <a href="tel:+66992985980">+66 99 298 5980</a>
+      <a href="tel:+66812345678">+66 99 298 5980</a>
     </div>
     <div class="contact-item">
       <i class="bi bi-envelope-fill"></i>
@@ -950,12 +969,172 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    © 2026 Dutsadee Jansamrong — Designed & Built with ♥
+    © 2026 Somchai Jaidee — Designed & Built with ♥
   </footer>
 
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+  // ===== Typing Animation =====
+  function startTyping() {
+    const words = ['Developer', 'Programmer', 'UI Designer'];
+    const el = document.getElementById('typedText');
+    if (!el) return;
+    let word = 0, length = 0, deleting = false;
+    el.textContent = '';
+    (function tick() {
+      length += deleting ? -1 : 1;
+      el.textContent = words[word].slice(0, length);
+      let delay = deleting ? 50 : 110;
+      if (!deleting && length === words[word].length) {
+        deleting = true; delay = 1500;
+      } else if (deleting && length === 0) {
+        deleting = false; word = (word + 1) % words.length; delay = 350;
+      }
+      setTimeout(tick, delay);
+    })();
+  }
+
+  // ===== Animated Skill Bars =====
+  function animateSkill(item) {
+    const bar = item.querySelector('.skill-progress');
+    const label = item.querySelector('.skill-percent');
+    if (!bar || !label) return;
+    const target = Number(bar.dataset.value);
+    const duration = 1400;
+    let start = null;
+    requestAnimationFrame(function step(time) {
+      if (start === null) start = time;
+      const t = Math.min((time - start) / duration, 1);
+      const value = target * (1 - Math.pow(1 - t, 3));
+      bar.style.width = value + '%';
+      label.textContent = Math.round(value) + '%';
+      if (t < 1) requestAnimationFrame(step);
+    });
+  }
+
+  function watchSkills() {
+    const items = document.querySelectorAll('.skill-item');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(animateSkill); return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateSkill(entry.target); observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    items.forEach(item => observer.observe(item));
+  }
+
+  // ===== Preloader =====
+  (function () {
+    const preloader = document.getElementById('preloader');
+    const nameEl = document.getElementById('preloaderName');
+    const percent = document.getElementById('preloaderPercent');
+    if (!preloader || !nameEl || !percent) {
+      document.body.classList.remove('loading'); startTyping(); watchSkills(); return;
+    }
+    nameEl.innerHTML = [...nameEl.textContent].map((ch, i) =>
+      `<span aria-hidden="true" style="animation-delay:${i * 0.05}s">${ch === ' ' ? '&nbsp;' : ch}</span>`
+    ).join('');
+    const duration = 1800;
+    const begin = Date.now();
+    const timer = setInterval(() => {
+      const p = Math.min(Math.round((Date.now() - begin) / duration * 100), 100);
+      percent.textContent = p + '%';
+      if (p === 100) {
+        clearInterval(timer);
+        preloader.classList.add('done');
+        document.body.classList.remove('loading');
+        startTyping(); watchSkills();
+      }
+    }, 30);
+  })();
+
+  // ===== MIDNIGHT SNOWFALL CANVAS =====
+  (function () {
+    const canvas = document.getElementById('snowCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) return;
+
+    let width = 0, height = 0, flakes = [], animationId = null;
+    const getCount = () => Math.min(180, Math.max(70, Math.floor(window.innerWidth / 7)));
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth; height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    class Snowflake {
+      constructor(initial = false) { this.reset(initial); }
+      reset(initial = false) {
+        this.x = Math.random() * width;
+        this.y = initial ? Math.random() * height : -12;
+        this.radius = Math.random() * 2.1 + 0.45;
+        this.speed = Math.random() * 1.25 + 0.35;
+        this.wind = Math.random() * 0.5 - 0.25;
+        this.opacity = Math.random() * 0.6 + 0.25;
+        this.swing = Math.random() * 0.025 + 0.005;
+        this.phase = Math.random() * Math.PI * 2;
+        this.blur = this.radius < 1.1 ? 1.5 : 0;
+      }
+      update() {
+        this.phase += this.swing;
+        this.y += this.speed;
+        this.x += this.wind + Math.sin(this.phase) * 0.45;
+        if (this.y > height + 12) this.reset();
+        if (this.x > width + 12) this.x = -12;
+        else if (this.x < -12) this.x = width + 12;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255,255,255,${this.opacity})`;
+        ctx.shadowBlur = this.blur;
+        ctx.shadowColor = '#fff';
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    function init() {
+      resizeCanvas();
+      flakes = Array.from({ length: getCount() }, () => new Snowflake(true));
+    }
+    function animate() {
+      if (document.hidden || reducedMotion.matches) return;
+      ctx.clearRect(0, 0, width, height);
+      for (const flake of flakes) { flake.update(); flake.draw(); }
+      animationId = requestAnimationFrame(animate);
+    }
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { init(); }, 150);
+    });
+    document.addEventListener('visibilitychange', () => {
+      cancelAnimationFrame(animationId);
+      if (!document.hidden) animate();
+    });
+    reducedMotion.addEventListener?.('change', () => {
+      cancelAnimationFrame(animationId);
+      if (!reducedMotion.matches) animate();
+      else ctx.clearRect(0, 0, width, height);
+    });
+    init(); animate();
+  })();
+
+</script>
 <script>
   function toggleSidebar() {
     document.getElementById('sidebar').classList.toggle('show');
@@ -991,88 +1170,6 @@
       }
     });
   });
-
-  // ===== Typing Animation =====
-  function startTyping() {
-    const words = ['Developer', 'Programmer', 'UI Designer'];  // แก้ข้อความได้ที่นี่
-    const el = document.getElementById('typedText');
-    let word = 0, length = 0, deleting = false;
-    el.textContent = '';
-
-    (function tick() {
-      length += deleting ? -1 : 1;
-      el.textContent = words[word].slice(0, length);
-      let delay = deleting ? 50 : 110;
-
-      if (!deleting && length === words[word].length) {
-        deleting = true;
-        delay = 1500;           // ค้างข้อความไว้ก่อนลบ
-      } else if (deleting && length === 0) {
-        deleting = false;
-        word = (word + 1) % words.length;
-        delay = 350;
-      }
-      setTimeout(tick, delay);
-    })();
-  }
-
-  // ===== Animated Skill Bars =====
-  function animateSkill(item) {
-    const bar = item.querySelector('.skill-progress');
-    const label = item.querySelector('.skill-percent');
-    const target = Number(bar.dataset.value);
-    const duration = 1400;
-    let start = null;
-
-    requestAnimationFrame(function step(time) {
-      if (start === null) start = time;
-      const t = Math.min((time - start) / duration, 1);
-      const value = target * (1 - Math.pow(1 - t, 3));
-      bar.style.width = value + '%';
-      label.textContent = Math.round(value) + '%';
-      if (t < 1) requestAnimationFrame(step);
-    });
-  }
-
-  function watchSkills() {
-    const items = document.querySelectorAll('.skill-item');
-    if (!('IntersectionObserver' in window)) {
-      items.forEach(animateSkill);
-      return;
-    }
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateSkill(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.6 });
-    items.forEach(item => observer.observe(item));
-  }
-
-  // ===== Preloader =====
-  (function () {
-    const nameEl = document.getElementById('preloaderName');
-    nameEl.innerHTML = [...nameEl.textContent].map((ch, i) =>
-      `<span aria-hidden="true" style="animation-delay:${i * 0.05}s">${ch === ' ' ? '&nbsp;' : ch}</span>`
-    ).join('');
-
-    const percent = document.getElementById('preloaderPercent');
-    const duration = 1800;       // ระยะเวลาหน้า Loading (มิลลิวินาที)
-    const begin = Date.now();
-    const timer = setInterval(() => {
-      const p = Math.min(Math.round((Date.now() - begin) / duration * 100), 100);
-      percent.textContent = p + '%';
-      if (p === 100) {
-        clearInterval(timer);
-        document.getElementById('preloader').classList.add('done');
-        document.body.classList.remove('loading');
-        startTyping();
-        watchSkills();
-      }
-    }, 30);
-  })();
 </script>
 </body>
 </html>
